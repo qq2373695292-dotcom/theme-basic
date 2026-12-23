@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   runtimeConfig: {
     idatariverMerchantSecret: '',
     public: {
@@ -22,9 +22,14 @@ export default defineNuxtConfig({
     '@nuxt/image',
   ],
   css: ['~/assets/css/main.css'],
-  nitro: { // 性能优化
-    compressPublicAssets: true,
+  nitro: {
+  preset: 'cloudflare_module',
+  compressPublicAssets: true,
+  cloudflare: {
+    deployConfig: true,
+    nodeCompat: true,
   },
+},
   i18n: {
     vueI18n: './i18n.config.ts', // if you are using custom path, default 
     locales: [
